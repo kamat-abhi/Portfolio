@@ -1,0 +1,9 @@
+@* "My contribution" callout shown in project cards. *@
+<div class="mt-5 rounded-2xl border border-line bg-canvas/50 px-4 py-3.5">
+    <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">My contribution</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink/85">@Text</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+}

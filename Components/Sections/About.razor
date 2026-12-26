@@ -1,0 +1,102 @@
+@* About: narrative, three approach pillars and the "At a glance" profile card. *@
+<section id="about" aria-labelledby="about-title" class="relative scroll-mt-24 py-20 sm:py-28">
+    <div class="container-page">
+        <Reveal>
+            <SectionHeading Intro="@Content.Section("about")" />
+        </Reveal>
+
+        <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <Reveal Class="lg:col-span-7">
+                <div class="space-y-5">
+                    @for (var i = 0; i < Profile.About.Count; i++)
+                    {
+                        var paragraph = Profile.About[i];
+                        if (i == 0)
+                        {
+                            <p class="text-[1.04rem] leading-[1.85] text-ink/85 sm:text-[1.1rem]">@paragraph</p>
+                        }
+                        else
+                        {
+                            <p class="text-[1.02rem] leading-[1.85] text-muted sm:text-[1.06rem]">@paragraph</p>
+                        }
+                    }
+                </div>
+
+                <div class="mt-11 grid gap-7 sm:grid-cols-3 sm:gap-5">
+                    @foreach (var item in Content.Approach)
+                    {
+                        <div class="border-t border-line pt-5">
+                            @Icons.Svg(IconName(item.Icon), "h-5 w-5 text-accent")
+                            <h3 class="mt-3 text-[15px] font-semibold tracking-tight text-ink">@item.Title</h3>
+                            <p class="mt-1.5 text-[13.5px] leading-relaxed text-muted">@item.Description</p>
+                        </div>
+                    }
+                </div>
+            </Reveal>
+
+            <Reveal Delay="120" Class="lg:col-span-5">
+                <aside class="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-8 lg:sticky lg:top-28">
+                    <div aria-hidden="true" class="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-accent-soft blur-2xl"></div>
+
+                    <div class="relative flex items-center justify-between">
+                        <h3 class="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">At a glance</h3>
+                        <span class="grid h-9 w-9 place-items-center rounded-xl border border-accent/20 bg-accent-soft text-accent">
+                            @Icons.Svg("sparkles", "h-4 w-4")
+                        </span>
+                    </div>
+
+                    <dl class="relative mt-6 divide-y divide-line">
+                        <div class="grid grid-cols-[88px_1fr] gap-3 py-3.5">
+                            <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Open to</dt>
+                            <dd class="text-sm leading-relaxed text-ink/90">@Profile.Availability</dd>
+                        </div>
+                        <div class="grid grid-cols-[88px_1fr] gap-3 py-3.5">
+                            <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Exploring</dt>
+                            <dd class="text-sm leading-relaxed text-ink/90">@Profile.Exploring</dd>
+                        </div>
+                        <div class="grid grid-cols-[88px_1fr] gap-3 py-3.5">
+                            <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Focus</dt>
+                            <dd class="text-sm leading-relaxed text-ink/90">@Content.AboutFocus</dd>
+                        </div>
+                        <div class="grid grid-cols-[88px_1fr] gap-3 py-3.5">
+                            <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Based in</dt>
+                            <dd class="text-sm leading-relaxed text-ink/90">@Profile.Location</dd>
+                        </div>
+                        <div class="grid grid-cols-[88px_1fr] gap-3 py-3.5">
+                            <dt class="pt-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-faint">Education</dt>
+                            <dd class="text-sm leading-relaxed text-ink/90">@($"{PrimaryDegree.Degree} · {PrimaryDegree.Period}")</dd>
+                        </div>
+                    </dl>
+
+                    <div class="relative mt-1 flex flex-col gap-3 border-t border-line pt-6">
+                        <a href="@($"mailto:{Profile.Email}")"
+                           class="inline-flex items-center gap-2 break-words text-sm text-muted transition-colors duration-200 hover:text-accent">
+                            @Icons.Svg("mail", "h-4 w-4 shrink-0 text-accent")
+                            @Profile.Email
+                        </a>
+                        <a href="@Profile.ResumeUrl"
+                           download="@Profile.ResumeFileName"
+                           class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line-strong bg-canvas/50 px-5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent">
+                            @Icons.Svg("arrow-down", "h-4 w-4")
+                            Download resume
+                        </a>
+                    </div>
+                </aside>
+            </Reveal>
+        </div>
+    </div>
+</section>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+    private static Profile Profile => PortfolioData.Content.Profile;
+    private static AbhishekKamat.Portfolio.Data.Education PrimaryDegree => PortfolioData.Content.Education[0];
+
+    private static string IconName(ApproachIcon icon) => icon switch
+    {
+        ApproachIcon.Shield => "shield",
+        ApproachIcon.Gauge => "gauge",
+        ApproachIcon.Sparkles => "sparkles",
+        _ => "sparkles",
+    };
+}

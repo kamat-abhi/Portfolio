@@ -1,0 +1,103 @@
+@* Fixed, blurred navigation bar with desktop links, theme toggle, resume pill and
+   a full-height mobile menu. All behaviour lives in wwwroot/js/site.js. *@
+<header class="fixed inset-x-0 top-0 z-50 border-b border-line bg-[var(--nav-bg)] backdrop-blur-xl">
+    <div class="container-page flex h-[72px] items-center justify-between gap-3">
+        <Logo Profile="@Content.Profile" MenuAware="true" />
+
+        <nav aria-label="Primary" class="hidden items-center gap-0.5 xl:flex">
+            @for (var i = 0; i < Content.NavItems.Count; i++)
+            {
+                var item = Content.NavItems[i];
+                <a href="@item.Href"
+                   data-nav-link
+                   data-section="@item.Href.TrimStart('#')"
+                   class="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-muted transition-colors duration-200 hover:bg-elevated/60 hover:text-ink">@item.Label</a>
+            }
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <button type="button"
+                    data-theme-toggle
+                    aria-label="Toggle between dark and light theme"
+                    title="Toggle theme"
+                    class="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface/60 text-muted transition-colors duration-200 hover:border-accent/40 hover:text-accent">
+                @* Shown in dark mode (click → light) *@
+                @Icons.Svg("sun", "hidden h-[17px] w-[17px] dark:block")
+                @* Shown in light mode (click → dark) *@
+                @Icons.Svg("moon", "h-[17px] w-[17px] dark:hidden")
+            </button>
+
+            <a href="@Content.Profile.ResumeUrl"
+               download="@Content.Profile.ResumeFileName"
+               class="hidden h-9 items-center gap-1.5 rounded-full border border-line-strong bg-surface/60 px-4 text-[13px] font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent sm:inline-flex">
+                @Icons.Svg("download", "h-3.5 w-3.5")
+                Resume
+            </a>
+
+            <button type="button"
+                    data-menu-toggle
+                    aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    aria-label="Open navigation menu"
+                    class="grid h-9 w-9 place-items-center rounded-full border border-line bg-surface/60 text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent xl:hidden">
+                @Icons.Svg("menu", "menu-open-icon h-[18px] w-[18px]")
+                @Icons.Svg("x", "menu-close-icon h-[18px] w-[18px]")
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu"
+         hidden
+         class="menu-in absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto overscroll-contain border-t border-line bg-canvas shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] xl:hidden">
+        <div class="container-page flex min-h-full flex-col py-6">
+            <nav aria-label="Mobile" class="flex flex-col">
+                @for (var i = 0; i < Content.NavItems.Count; i++)
+                {
+                    var item = Content.NavItems[i];
+                    <a href="@item.Href"
+                       data-mobile-link
+                       data-section="@item.Href.TrimStart('#')"
+                       class="flex items-center justify-between border-b border-line py-4 text-lg font-medium text-ink transition-colors duration-200 hover:text-accent">
+                        @item.Label
+                        <span class="font-mono text-[11px] tracking-[0.18em] text-faint">@((i + 1).ToString("00"))</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="mt-auto space-y-5 pt-8">
+                <a href="@Content.Profile.ResumeUrl"
+                   download="@Content.Profile.ResumeFileName"
+                   class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110">
+                    @Icons.Svg("download", "h-4 w-4")
+                    Download Resume
+                </a>
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <a href="@Content.Profile.GitHub"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="@($"{Content.Profile.Name} on GitHub")"
+                           class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent/40 hover:text-accent">
+                            @Icons.Svg("github", "h-4 w-4")
+                        </a>
+                        <a href="@Content.Profile.LinkedIn"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="@($"{Content.Profile.Name} on LinkedIn")"
+                           class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent/40 hover:text-accent">
+                            @Icons.Svg("linkedin", "h-4 w-4")
+                        </a>
+                    </div>
+                    <a href="@($"mailto:{Content.Profile.Email}")"
+                       class="truncate text-sm text-muted transition-colors hover:text-accent">
+                        @Content.Profile.Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+}

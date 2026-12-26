@@ -1,0 +1,56 @@
+@* Project links. Buttons appear automatically as soon as GitHub / demo URLs are filled
+   in PortfolioData.cs. Until then a muted "coming soon" state is shown. *@
+@if (!HasGitHub && !HasDemo)
+{
+    <p class="inline-flex items-center gap-2 font-mono text-[11px] text-faint">
+        @Icons.Svg("clock", "h-3.5 w-3.5")
+        GitHub &amp; live demo links coming soon
+    </p>
+}
+else
+{
+    <div class="flex flex-wrap items-center gap-2.5">
+        @if (HasGitHub)
+        {
+            <a href="@Project.GitHub"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong bg-elevated/60 px-4 text-[13px] font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent">
+                @Icons.Svg("github", "h-4 w-4")
+                GitHub Repository
+            </a>
+        }
+        else
+        {
+            <span class="inline-flex h-10 items-center gap-2 rounded-full border border-dashed border-line-strong px-4 font-mono text-[11px] text-faint">
+                @Icons.Svg("clock", "h-3.5 w-3.5")
+                Repository coming soon
+            </span>
+        }
+
+        @if (HasDemo)
+        {
+            <a href="@Project.Demo"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex h-10 items-center gap-2 rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110">
+                Live Demo
+                @Icons.Svg("arrow-up-right", "h-4 w-4")
+            </a>
+        }
+        else
+        {
+            <span class="inline-flex h-10 items-center gap-2 rounded-full border border-dashed border-line-strong px-4 font-mono text-[11px] text-faint">
+                @Icons.Svg("clock", "h-3.5 w-3.5")
+                Live demo coming soon
+            </span>
+        }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = default!;
+
+    private bool HasGitHub => !string.IsNullOrWhiteSpace(Project.GitHub);
+    private bool HasDemo => !string.IsNullOrWhiteSpace(Project.Demo);
+}

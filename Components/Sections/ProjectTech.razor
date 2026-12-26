@@ -1,0 +1,11 @@
+@* Technology chips for project cards. *@
+<ul class="flex flex-wrap gap-1.5" aria-label="Technologies used">
+    @foreach (var item in Tech)
+    {
+        <li class="rounded-md border border-accent/15 bg-accent-soft px-2.5 py-1 font-mono text-[11px] text-accent">@item</li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<string> Tech { get; set; } = default!;
+}

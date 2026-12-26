@@ -1,0 +1,234 @@
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+@* Contact form — one of only two interactive islands on the site. Validates on blur and after
+   the first submit, then builds a mailto: draft and hands off to the visitor's email client.
+   No data is sent to or stored by this site. *@
+
+@if (_sent)
+{
+    <div class="flex h-full flex-col justify-center rounded-3xl border border-accent/25 bg-surface p-6 sm:p-8">
+        <div role="status" aria-live="polite">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl border border-accent/20 bg-accent-soft text-accent">
+                @Icons.Svg("circle-check", "h-6 w-6")
+            </span>
+            <h3 class="mt-5 text-xl font-semibold tracking-tight text-ink">Your email draft is ready.</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+                Your default email app should have opened with the message filled in. Press send
+                there and it will reach me at
+                <a href="@($"mailto:{Profile.Email}")" class="break-words font-medium text-accent hover:underline">@Profile.Email</a>.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+                Nothing opened? Use the button below to try again, or email me directly.
+            </p>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a href="@_mailtoHref"
+               class="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110">
+                @Icons.Svg("send", "h-4 w-4")
+                Open email draft again
+            </a>
+            <button type="button"
+                    @onclick="() => _sent = false"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent">
+                Write another message
+            </button>
+        </div>
+    </div>
+}
+else
+{
+    <form @onsubmit="HandleSubmit" novalidate aria-label="Contact form" class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-lg font-semibold tracking-tight text-ink">Send a message</h3>
+            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-faint">All fields required</span>
+        </div>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div>
+                <label for="contact-name" class="@LabelClasses">Name</label>
+                <input id="contact-name"
+                       type="text"
+                       autocomplete="name"
+                       placeholder="Your name"
+                       value="@_name"
+                       @oninput="e => OnInput(Field.Name, e.Value?.ToString())"
+                       @onblur="() => OnBlur(Field.Name)"
+                       aria-invalid="@(_nameError is not null ? "true" : null)"
+                       aria-describedby="@(_nameError is not null ? "contact-name-error" : null)"
+                       class="@($"{InputClasses} h-12")" />
+                <FieldError Id="contact-name-error" Message="@_nameError" />
+            </div>
+
+            <div>
+                <label for="contact-email" class="@LabelClasses">Email</label>
+                <input id="contact-email"
+                       type="email"
+                       autocomplete="email"
+                       inputmode="email"
+                       placeholder="you@example.com"
+                       value="@_email"
+                       @oninput="e => OnInput(Field.Email, e.Value?.ToString())"
+                       @onblur="() => OnBlur(Field.Email)"
+                       aria-invalid="@(_emailError is not null ? "true" : null)"
+                       aria-describedby="@(_emailError is not null ? "contact-email-error" : null)"
+                       class="@($"{InputClasses} h-12")" />
+                <FieldError Id="contact-email-error" Message="@_emailError" />
+            </div>
+
+            <div class="sm:col-span-2">
+                <label for="contact-subject" class="@LabelClasses">Subject</label>
+                <input id="contact-subject"
+                       type="text"
+                       autocomplete="off"
+                       placeholder="Role opportunity, project, or just hello"
+                       value="@_subject"
+                       @oninput="e => OnInput(Field.Subject, e.Value?.ToString())"
+                       @onblur="() => OnBlur(Field.Subject)"
+                       aria-invalid="@(_subjectError is not null ? "true" : null)"
+                       aria-describedby="@(_subjectError is not null ? "contact-subject-error" : null)"
+                       class="@($"{InputClasses} h-12")" />
+                <FieldError Id="contact-subject-error" Message="@_subjectError" />
+            </div>
+
+            <div class="sm:col-span-2">
+                <div class="mb-2 flex items-baseline justify-between gap-3">
+                    <label for="contact-message" class="@($"{LabelClasses} mb-0")">Message</label>
+                    <span class="font-mono text-[10px] text-faint">20–2000 characters</span>
+                </div>
+                <textarea id="contact-message"
+                          rows="5"
+                          placeholder="Tell me about the role, project or question…"
+                          value="@_message"
+                          @oninput="e => OnInput(Field.Message, e.Value?.ToString())"
+                          @onblur="() => OnBlur(Field.Message)"
+                          aria-invalid="@(_messageError is not null ? "true" : null)"
+                          aria-describedby="@(_messageError is not null ? "contact-message-error" : null)"
+                          class="@($"{InputClasses} min-h-[140px] resize-y py-3 leading-relaxed")"></textarea>
+                <FieldError Id="contact-message-error" Message="@_messageError" />
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit"
+                    disabled="@_isSubmitting"
+                    class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70">
+                @if (_isSubmitting)
+                {
+                    @Icons.Svg("loader-circle", "h-4 w-4 animate-spin")
+                    <span>Preparing email…</span>
+                }
+                else
+                {
+                    @Icons.Svg("send", "h-4 w-4")
+                    <span>Send Message</span>
+                }
+            </button>
+            <p class="max-w-xs text-xs leading-relaxed text-faint">
+                Opens your default email app with the message ready to send. Nothing is stored on this site.
+            </p>
+        </div>
+    </form>
+}
+
+@code {
+    private const string InputClasses = "w-full rounded-xl border border-line bg-canvas/60 px-4 text-[15px] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-faint/80 focus:border-accent/60 focus:ring-2 focus:ring-accent/15 aria-invalid:border-danger/70 aria-invalid:focus:border-danger/70 aria-invalid:focus:ring-danger/15";
+    private const string LabelClasses = "mb-2 block text-sm font-medium text-ink";
+
+    private static PortfolioContent Content => PortfolioData.Content;
+    private static Profile Profile => PortfolioData.Content.Profile;
+
+    private enum Field { Name, Email, Subject, Message }
+
+    private string _name = "";
+    private string _email = "";
+    private string _subject = "";
+    private string _message = "";
+
+    private string? _nameError;
+    private string? _emailError;
+    private string? _subjectError;
+    private string? _messageError;
+
+    private bool _touchedName;
+    private bool _touchedEmail;
+    private bool _touchedSubject;
+    private bool _touchedMessage;
+    private bool _submitted;
+
+    private bool _isSubmitting;
+    private bool _sent;
+    private string _mailtoHref = "";
+
+    private void OnInput(Field field, string? value)
+    {
+        switch (field)
+        {
+            case Field.Name:
+                _name = value ?? "";
+                if (_touchedName || _submitted) _nameError = ContactValidator.ValidateName(_name);
+                break;
+            case Field.Email:
+                _email = value ?? "";
+                if (_touchedEmail || _submitted) _emailError = ContactValidator.ValidateEmail(_email);
+                break;
+            case Field.Subject:
+                _subject = value ?? "";
+                if (_touchedSubject || _submitted) _subjectError = ContactValidator.ValidateSubject(_subject);
+                break;
+            case Field.Message:
+                _message = value ?? "";
+                if (_touchedMessage || _submitted) _messageError = ContactValidator.ValidateMessage(_message);
+                break;
+        }
+    }
+
+    private void OnBlur(Field field)
+    {
+        switch (field)
+        {
+            case Field.Name:
+                _touchedName = true;
+                _nameError = ContactValidator.ValidateName(_name);
+                break;
+            case Field.Email:
+                _touchedEmail = true;
+                _emailError = ContactValidator.ValidateEmail(_email);
+                break;
+            case Field.Subject:
+                _touchedSubject = true;
+                _subjectError = ContactValidator.ValidateSubject(_subject);
+                break;
+            case Field.Message:
+                _touchedMessage = true;
+                _messageError = ContactValidator.ValidateMessage(_message);
+                break;
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        _submitted = true;
+        _touchedName = _touchedEmail = _touchedSubject = _touchedMessage = true;
+
+        _nameError = ContactValidator.ValidateName(_name);
+        _emailError = ContactValidator.ValidateEmail(_email);
+        _subjectError = ContactValidator.ValidateSubject(_subject);
+        _messageError = ContactValidator.ValidateMessage(_message);
+
+        if (_nameError is not null || _emailError is not null || _subjectError is not null || _messageError is not null)
+        {
+            return;
+        }
+
+        _isSubmitting = true;
+        var href = ContactValidator.BuildMailto(Profile.Name, Profile.Email, _name, _email, _subject, _message);
+        _mailtoHref = href;
+        _sent = true;
+        _isSubmitting = false;
+
+        // Hand off to the visitor's default email client (same as the approved reference).
+        await JS.InvokeVoidAsync("portfolioSite.openMailto", href);
+    }
+}

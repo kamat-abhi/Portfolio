@@ -1,0 +1,14 @@
+@* Scroll reveal wrapper. wwwroot/js/site.js adds .is-visible on first intersection;
+   the CSS handles prefers-reduced-motion and the <noscript> style in App.razor keeps
+   content visible when JavaScript is disabled. *@
+<div class="reveal @Class" style="--reveal-delay: @(Delay)ms">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Class { get; set; }
+
+    /// <summary>Delay in milliseconds before the reveal plays.</summary>
+    [Parameter] public int Delay { get; set; }
+}

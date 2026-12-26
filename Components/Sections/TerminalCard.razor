@@ -1,0 +1,53 @@
+@* Decorative terminal card illustrating a request lifecycle — validation, password-hash
+   verification and session establishment. Fixed dark styling so it reads like a code
+   window in both themes. *@
+<div aria-hidden="true" class="overflow-hidden rounded-2xl border border-white/10 bg-[#080e16] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)] ring-1 ring-black/40">
+    @* Title bar *@
+    <div class="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
+        <div class="flex items-center gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/85"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#febc2e]/85"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#28c840]/85"></span>
+        </div>
+        <span class="font-mono text-[10px] tracking-[0.06em] text-slate-400">abhishek@backend: ~</span>
+        @Icons.Svg("lock", "h-3 w-3 text-slate-500")
+    </div>
+
+    @* Request / response *@
+    <div class="px-5 py-4 font-mono text-[11.5px] leading-[1.95] text-slate-300 sm:text-xs">
+        <p class="term-line truncate" style="--term-delay: 200ms">
+            <span class="text-teal-300">$</span> <span class="text-slate-100">curl -X POST</span> <span class="text-sky-300">/api/auth/login</span>
+        </p>
+        <p class="term-line" style="--term-delay: 520ms">
+            <span class="text-slate-500">→</span> <span class="font-semibold text-teal-300">200 OK</span> <span class="text-slate-500">· application/json</span>
+        </p>
+
+        <div class="my-2.5 h-px bg-white/[0.06]"></div>
+
+        <p class="term-line text-slate-400" style="--term-delay: 820ms">
+            <span class="text-teal-300/80">▸</span> validate credentials
+        </p>
+        <p class="term-line text-slate-400" style="--term-delay: 1080ms">
+            <span class="text-teal-300/80">▸</span> verify password hash
+        </p>
+        <p class="term-line text-slate-400" style="--term-delay: 1340ms">
+            <span class="text-teal-300/80">▸</span> establish session
+        </p>
+        <p class="term-line h-[1.95em]" style="--term-delay: 1700ms">
+            <span class="text-teal-300">$</span> <span class="cursor-blink inline-block h-[1.05em] w-[7px] translate-y-[2px] bg-teal-300/90"></span>
+        </p>
+    </div>
+
+    @* Flow footer *@
+    <div class="flex items-center gap-2 border-t border-white/[0.07] bg-white/[0.02] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+        <span class="text-teal-300/90">client</span>
+        <span class="text-slate-600">→</span>
+        <span class="text-teal-300/90">api</span>
+        <span class="text-slate-600">→</span>
+        <span class="text-teal-300/90">database</span>
+        <span class="ml-auto inline-flex items-center gap-1.5">
+            <span class="pulse-dot h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+            session ok
+        </span>
+    </div>
+</div>

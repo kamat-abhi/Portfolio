@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Abhishek Kamat — Portfolio — Open Graph image</title>
+    <style>
+        /* Source for wwwroot/og-image.png. Render at 1200x630 with headless Chrome. */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 1200px;
+            height: 630px;
+            overflow: hidden;
+            background: #070A0F;
+        }
+
+        .card {
+            position: relative;
+            width: 1200px;
+            height: 630px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 64px 72px;
+            overflow: hidden;
+            background-color: #070A0F;
+            color: #F2F5F7;
+            font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+
+        .glow {
+            position: absolute;
+            top: -220px;
+            right: -140px;
+            width: 640px;
+            height: 640px;
+            border-radius: 9999px;
+            background-image: radial-gradient(circle, rgba(45, 212, 191, 0.30) 0%, rgba(45, 212, 191, 0) 68%);
+        }
+
+        .top,
+        .bottom {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background-color: rgba(45, 212, 191, 0.10);
+            border: 2px solid rgba(45, 212, 191, 0.35);
+            color: #2DD4BF;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .brand-location {
+            margin-top: 4px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #93A1B1;
+        }
+
+        .portfolio-year {
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #2DD4BF;
+        }
+
+        .headline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .role {
+            font-size: 20px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #2DD4BF;
+        }
+
+        .name {
+            margin-top: 14px;
+            font-size: 104px;
+            font-weight: 700;
+            letter-spacing: -4px;
+            line-height: 1.02;
+        }
+
+        .summary {
+            margin-top: 22px;
+            max-width: 900px;
+            font-size: 28px;
+            line-height: 1.4;
+            color: #93A1B1;
+        }
+
+        .stack {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chip {
+            display: flex;
+            padding: 9px 16px;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background-color: rgba(255, 255, 255, 0.03);
+            font-size: 17px;
+            color: #C7D2DE;
+        }
+
+        .email {
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #7E8C9A;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="grid"></div>
+        <div class="glow"></div>
+
+        <div class="top">
+            <div class="brand">
+                <div class="badge">AK</div>
+                <div class="brand-text">
+                    <div class="brand-name">Abhishek Kamat</div>
+                    <div class="brand-location">Patna, India</div>
+                </div>
+            </div>
+            <div class="portfolio-year">Portfolio · 2026</div>
+        </div>
+
+        <div class="headline">
+            <div class="role">Backend Software Developer</div>
+            <div class="name">Abhishek Kamat</div>
+            <div class="summary">
+                RESTful APIs, secure authentication and data-driven features — built with ASP.NET Core, Node.js, C# and SQL.
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="stack">
+                <div class="chip">ASP.NET Core</div>
+                <div class="chip">Node.js</div>
+                <div class="chip">C#</div>
+                <div class="chip">SQL</div>
+                <div class="chip">MongoDB</div>
+            </div>
+            <div class="email">abhishekkamat142@gmail.com</div>
+        </div>
+    </div>
+</body>
+
+</html>

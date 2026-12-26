@@ -1,0 +1,199 @@
+@rendermode InteractiveServer
+
+@* Certificate category filter + card grid. This is one of only two interactive
+   islands on the site (the other is the contact form): the category pills re-render
+   the grid on the server and send the patched HTML over the SignalR circuit. *@
+@if (Content.Certifications.Count == 0)
+{
+    <p class="mt-10 rounded-3xl border border-dashed border-line-strong bg-surface/50 p-8 text-center text-sm text-muted">
+        Certifications and credentials are being added — check back soon.
+    </p>
+}
+else
+{
+    <div>
+        @* Category filters *@
+        <div role="group" aria-label="Filter certifications by category" class="mt-8 flex flex-wrap items-center gap-2">
+            @foreach (var category in FilterCategories)
+            {
+                var isActive = _filter == category;
+                var label = category;
+                var count = category == All ? Content.Certifications.Count : Content.Certifications.Count(cert => cert.Category == category);
+                <button type="button"
+                        @onclick="() => _filter = label"
+                        aria-pressed="@(isActive ? "true" : "false")"
+                        class="@(isActive ? "inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent-soft px-4 py-2 text-xs font-medium text-accent transition-colors duration-200" : "inline-flex items-center gap-2 rounded-full border border-line bg-surface/50 px-4 py-2 text-xs font-medium text-muted transition-colors duration-200 hover:border-line-strong hover:text-ink")">
+                    @category
+                    <span class="@(isActive ? "font-mono text-[10px] text-accent/80" : "font-mono text-[10px] text-faint")">@count.ToString("00")</span>
+                </button>
+            }
+        </div>
+
+        @* Cards *@
+        <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            @for (var i = 0; i < Filtered.Count; i++)
+            {
+                var cert = Filtered[i];
+                var index = i;
+                var primary = PrimaryAction(cert);
+                var secondary = SecondaryAction(cert, primary);
+                <Reveal @key="@($"{_filter}-{cert.Id}")" Delay="@(index * 70)" Class="h-full">
+                    <article class="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/30">
+                        @* Cover: real image when provided, otherwise a generated certificate plate *@
+                        <div class="relative aspect-[16/10] overflow-hidden border-b border-line">
+                            @if (!string.IsNullOrWhiteSpace(cert.Image))
+                            {
+                                <img src="@cert.Image"
+                                     alt="@($"{cert.Title} certificate issued by {cert.Issuer}")"
+                                     class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+                            }
+                            else
+                            {
+                                <div class="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02]">
+                                    @* Generated cover shown when a certificate image hasn't been added yet *@
+                                    <div class="absolute inset-0">
+                                        <div class="absolute inset-0 bg-[#08111a]"></div>
+                                        <div class="bg-grid-dark absolute inset-0 opacity-60"></div>
+                                        <div class="absolute -right-12 -top-14 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.28),transparent_65%)] blur-xl"></div>
+                                        <div class="absolute -bottom-16 -left-12 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.2),transparent_65%)] blur-xl"></div>
+                                        <div class="absolute inset-3 rounded-xl border border-white/[0.07] sm:inset-4"></div>
+
+                                        <div class="absolute inset-0 flex flex-col justify-between p-6 sm:p-8">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-mono text-[9.5px] uppercase tracking-[0.24em] text-teal-300/90">Certificate</span>
+                                                <span class="grid h-9 w-9 place-items-center rounded-full border border-teal-300/25 bg-teal-300/10 text-teal-300">
+                                                    @Icons.Svg("award", "h-4 w-4")
+                                                </span>
+                                            </div>
+
+                                            <div>
+                                                <p class="font-mono text-[9.5px] uppercase tracking-[0.2em] text-slate-400">Issued by @cert.Issuer</p>
+                                                <p class="mt-2 text-balance text-[1.65rem] leading-[1.08] text-white sm:text-[1.9rem]" style="font-family: var(--font-serif); font-style: italic;">
+                                                    @cert.Title
+                                                </p>
+                                            </div>
+
+                                            <div class="flex items-center justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.18em] text-slate-500">
+                                                <span class="min-w-0 truncate">@cert.Category</span>
+                                                <span class="hidden min-w-0 truncate text-right text-teal-300/80 sm:block">@cert.Issuer</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="flex flex-1 flex-col p-6 sm:p-7">
+                            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                                <div class="flex min-w-0 items-center gap-2">
+                                    @Icons.Svg("badge-check", "h-4 w-4 shrink-0 text-accent")
+                                    <p class="truncate font-mono text-[10.5px] uppercase tracking-[0.2em] text-accent">@cert.Issuer</p>
+                                </div>
+                                <span class="shrink-0 rounded-full border border-line bg-canvas/60 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-muted">@cert.Category</span>
+                            </div>
+
+                            <h3 class="mt-3 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[1.3rem]">@cert.Title</h3>
+
+                            @if (!string.IsNullOrEmpty(cert.IssueDate) || !string.IsNullOrEmpty(cert.CredentialId))
+                            {
+                                <dl class="mt-4 grid gap-3 sm:grid-cols-2">
+                                    @if (!string.IsNullOrEmpty(cert.IssueDate))
+                                    {
+                                        <div>
+                                            <dt class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-faint">Issue date</dt>
+                                            <dd class="mt-1 text-sm text-ink/85">@cert.IssueDate</dd>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(cert.CredentialId))
+                                    {
+                                        <div class="min-w-0">
+                                            <dt class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-faint">Credential ID</dt>
+                                            <dd class="mt-1 break-all font-mono text-xs text-ink/85">@cert.CredentialId</dd>
+                                        </div>
+                                    }
+                                </dl>
+                            }
+
+                            @if (cert.Skills is { Count: > 0 })
+                            {
+                                <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Skills covered">
+                                    @foreach (var skill in cert.Skills)
+                                    {
+                                        <li class="rounded-md border border-line bg-canvas/60 px-2.5 py-1 font-mono text-[11px] text-muted">@skill</li>
+                                    }
+                                </ul>
+                            }
+
+                            <div class="mt-auto pt-6">
+                                <div class="flex flex-wrap items-center gap-2.5 border-t border-line pt-5">
+                                    @if (primary is not null)
+                                    {
+                                        <a href="@primary.Value.Href"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[13px] font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110">
+                                            @primary.Value.Label
+                                            @Icons.Svg(primary.Value.Icon, "h-4 w-4")
+                                        </a>
+                                    }
+
+                                    @if (secondary is not null)
+                                    {
+                                        <a href="@secondary.Value.Href"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           class="inline-flex h-10 items-center gap-2 rounded-full border border-line-strong px-4 text-[13px] font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent">
+                                            @Icons.Svg(secondary.Value.Icon, "h-4 w-4")
+                                            @secondary.Value.Label
+                                        </a>
+                                    }
+
+                                    @if (primary is null && secondary is null)
+                                    {
+                                        <p class="inline-flex items-center gap-2 font-mono text-[11px] text-faint">
+                                            @Icons.Svg("clock", "h-3.5 w-3.5")
+                                            Credential link coming soon
+                                        </p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </Reveal>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private const string All = "All";
+
+    private static PortfolioContent Content => PortfolioData.Content;
+
+    private string _filter = All;
+
+    private IReadOnlyList<string> FilterCategories =>
+        [All, .. Content.Certifications.Select(cert => cert.Category).Distinct(StringComparer.Ordinal)];
+
+    private IReadOnlyList<Certification> Filtered =>
+        _filter == All
+            ? Content.Certifications
+            : Content.Certifications.Where(cert => cert.Category == _filter).ToList();
+
+    private static (string Href, string Label, string Icon)? PrimaryAction(Certification cert)
+    {
+        if (!string.IsNullOrWhiteSpace(cert.CredentialUrl)) return (cert.CredentialUrl, "View credential", "arrow-up-right");
+        if (!string.IsNullOrWhiteSpace(cert.Image)) return (cert.Image, "View certificate", "arrow-up-right");
+        if (!string.IsNullOrWhiteSpace(cert.Pdf)) return (cert.Pdf, "View PDF", "file-text");
+        return null;
+    }
+
+    private static (string Href, string Label, string Icon)? SecondaryAction(Certification cert, (string Href, string Label, string Icon)? primary)
+    {
+        if (!string.IsNullOrWhiteSpace(cert.Pdf) && primary is not null && primary.Value.Href != cert.Pdf)
+        {
+            return (cert.Pdf, "View PDF", "file-text");
+        }
+        return null;
+    }
+}

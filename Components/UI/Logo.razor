@@ -1,0 +1,29 @@
+@* Brand mark: "AK" badge + name + mono role caption. Links back to the top of the home page. *@
+<a href="#home" data-menu-logo="@(MenuAware ? "true" : null)" aria-label="@($"{Profile.Name} — back to top")" class="group inline-flex items-center gap-2.5 @Class">
+    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent-soft font-mono text-[13px] font-bold tracking-tight text-accent transition-colors duration-200 group-hover:border-accent/60">@Initials</span>
+    <span class="flex flex-col leading-none">
+        <span class="text-[15px] font-semibold tracking-tight text-ink">@Profile.Name</span>
+        @if (!Compact)
+        {
+            <span class="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">@PortfolioData.Content.LogoCaption</span>
+        }
+    </span>
+</a>
+
+@code {
+    [Parameter, EditorRequired] public AbhishekKamat.Portfolio.Data.Profile Profile { get; set; } = default!;
+
+    /// <summary>Hide the small "Backend Developer" caption under the name.</summary>
+    [Parameter] public bool Compact { get; set; }
+
+    /// <summary>Closes the mobile menu (via site.js) when the logo is clicked while the menu is open.</summary>
+    [Parameter] public bool MenuAware { get; set; }
+
+    [Parameter] public string? Class { get; set; }
+
+    private string Initials => string.Concat(
+        Profile.Name
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(part => char.ToUpperInvariant(part[0])));
+}

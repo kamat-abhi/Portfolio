@@ -1,0 +1,49 @@
+@* Portrait card for the hero. Shows the photo from Profile.Photo when set; otherwise
+   renders an intentional "AK" monogram cover so the layout never looks broken. *@
+<div class="relative ml-auto w-[80%] max-w-[320px]">
+    @* Decorative offset frame *@
+    <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-[2.4rem] border border-line"></div>
+
+    <div class="relative overflow-hidden rounded-[2rem] border border-line bg-surface p-2 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.65)]">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-[1.55rem] bg-elevated">
+            @if (!string.IsNullOrEmpty(Profile.Photo))
+            {
+                <img src="@Profile.Photo"
+                     alt="@Profile.PhotoAlt"
+                     width="640"
+                     height="800"
+                     class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.03]" />
+            }
+            else
+            {
+                <div class="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-[#08111a]">
+                    <div aria-hidden="true" class="bg-grid-dark absolute inset-0 opacity-70"></div>
+                    <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(45,212,191,0.24),transparent_62%)]"></div>
+                    <span class="relative font-mono text-[9.5px] uppercase tracking-[0.28em] text-teal-300/90">@PortfolioData.Content.LogoCaption</span>
+                    <span class="relative mt-2 text-[5.6rem] font-semibold leading-none tracking-[-0.06em] text-white">
+                        @Initials<span class="text-teal-300">.</span>
+                    </span>
+                    <span class="relative mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">C# · SQL · Node.js</span>
+                </div>
+            }
+
+            @* Soft bottom gradient for the overlay chip *@
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"></div>
+
+            <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/45 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/90 backdrop-blur-md">
+                @Icons.Svg("map-pin", "h-3 w-3 text-teal-300")
+                @Profile.Location
+            </span>
+        </div>
+    </div>
+</div>
+
+@code {
+    private static Profile Profile => PortfolioData.Content.Profile;
+
+    private static string Initials => string.Concat(
+        Profile.Name
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .Take(2)
+            .Select(part => char.ToUpperInvariant(part[0])));
+}

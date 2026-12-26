@@ -1,0 +1,20 @@
+@* Section heading: mono eyebrow with rules either side, headline with an italic serif
+   accent word, and an optional description. Matches the reference SectionHeading. *@
+<div class="max-w-2xl @(Centered ? "mx-auto text-center" : null) @Class">
+    <p class="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-accent sm:text-xs @(Centered ? "justify-center" : null)">
+        <span aria-hidden="true" class="h-px w-6 bg-accent/70"></span>
+        @Intro.Eyebrow
+        <span aria-hidden="true" class="h-px w-6 bg-accent/70"></span>
+    </p>
+    <h2 id="@($"{Intro.Id}-title")" class="mt-4 text-balance text-[2rem] font-semibold leading-[1.08] tracking-[-0.03em] text-ink sm:text-[2.5rem] lg:text-[2.85rem]">@Intro.TitleBefore<em class="accent-serif">@Intro.TitleAccent</em>@Intro.TitleAfter</h2>
+    @if (!string.IsNullOrEmpty(Intro.Description))
+    {
+        <p class="mt-4 text-[0.98rem] leading-relaxed text-muted sm:text-[1.05rem] @(Centered ? "mx-auto" : null)">@Intro.Description</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public SectionIntro Intro { get; set; } = default!;
+    [Parameter] public bool Centered { get; set; }
+    [Parameter] public string? Class { get; set; }
+}

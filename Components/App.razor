@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="dark h-full antialiased">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["css/app.css"]" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#070A0F" />
+    @* Apply the saved theme before first paint so there is no flash. Dark is the default;
+       no system-preference switching. *@
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem("theme");
+                document.documentElement.classList.toggle("dark", stored !== "light");
+            } catch (e) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+    <noscript>
+        <style>
+            .reveal { opacity: 1 !important; transform: none !important; }
+            .term-line { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+    <ImportMap />
+    <HeadOutlet />
+</head>
+
+<body class="flex min-h-full flex-col bg-canvas font-sans text-ink">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Routes />
+    <script src="@Assets["js/site.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

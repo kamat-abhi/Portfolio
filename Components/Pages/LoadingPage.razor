@@ -1,0 +1,10 @@
+@page "/loading"
+@layout MainLayout
+
+<PageTitle>Loading… | @Content.Profile.Name</PageTitle>
+
+<LoadingState />
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+}

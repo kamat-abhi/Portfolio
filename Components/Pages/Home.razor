@@ -1,0 +1,55 @@
+@page "/"
+@inject SiteSettings Site
+
+<PageTitle>@Content.Seo.Title</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Content.Seo.Description" />
+    <meta name="keywords" content="@string.Join(",", Content.Seo.Keywords)" />
+    <meta name="author" content="@Content.Profile.Name" />
+    <meta name="creator" content="@Content.Profile.Name" />
+    <meta name="publisher" content="@Content.Profile.Name" />
+    <meta name="category" content="technology" />
+    <link rel="canonical" href="@Site.CanonicalUrl" />
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="@Site.CanonicalUrl" />
+    <meta property="og:site_name" content="@($"{Content.Profile.Name} — Portfolio")" />
+    <meta property="og:title" content="@Content.Seo.Title" />
+    <meta property="og:description" content="@Content.Seo.Description" />
+    <meta property="og:image" content="@Site.OgImageUrl" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="@($"{Content.Profile.Name} — {Content.Profile.Role}")" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Content.Seo.Title" />
+    <meta name="twitter:description" content="@Content.Seo.Description" />
+    <meta name="twitter:image" content="@Site.OgImageUrl" />
+    <meta name="twitter:image:alt" content="@($"{Content.Profile.Name} — {Content.Profile.Role}")" />
+    <meta name="twitter:image:type" content="image/png" />
+    <meta name="twitter:image:width" content="1200" />
+    <meta name="twitter:image:height" content="630" />
+
+    @((MarkupString)$"<script type=\"application/ld+json\">{JsonLdBuilder.Build(Content, Site.Url)}</script>")
+</HeadContent>
+
+<Navbar />
+<main id="main-content" class="flex-1">
+    <Hero />
+    <About />
+    <Skills />
+    <Experience />
+    <Projects />
+    <Certifications />
+    <Education />
+    <Contact />
+</main>
+<Footer />
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+}

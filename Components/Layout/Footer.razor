@@ -1,0 +1,84 @@
+@* Site footer: brand column, explore links, contact details and the build credit. *@
+<footer class="relative border-t border-line">
+    <div class="container-page py-12 sm:py-14">
+        <div class="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
+            <div class="max-w-sm">
+                <Logo Profile="@Profile" />
+                <p class="mt-4 text-sm leading-relaxed text-muted">
+                    @Content.FooterBlurb
+                </p>
+                <div class="mt-5 flex items-center gap-2">
+                    <a href="@Profile.GitHub"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="@($"{Profile.Name} on GitHub")"
+                       class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent/40 hover:text-accent">
+                        @Icons.Svg("github", "h-4 w-4")
+                    </a>
+                    <a href="@Profile.LinkedIn"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="@($"{Profile.Name} on LinkedIn")"
+                       class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent/40 hover:text-accent">
+                        @Icons.Svg("linkedin", "h-4 w-4")
+                    </a>
+                    <a href="@($"mailto:{Profile.Email}")"
+                       aria-label="@($"Email {Profile.Name}")"
+                       class="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent/40 hover:text-accent">
+                        @Icons.Svg("mail", "h-4 w-4")
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-8 sm:flex-row sm:gap-14">
+                <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">Explore</p>
+                    <ul class="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                        @foreach (var item in Content.NavItems)
+                        {
+                            <li>
+                                <a href="@item.Href" class="text-muted transition-colors duration-200 hover:text-accent">@item.Label</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+                <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-faint">Get in touch</p>
+                    <ul class="mt-3 space-y-2.5 text-sm">
+                        <li>
+                            <a href="@($"mailto:{Profile.Email}")"
+                               class="inline-flex items-center gap-2 break-all text-muted transition-colors duration-200 hover:text-accent">
+                                @Icons.Svg("mail", "h-3.5 w-3.5 shrink-0 text-accent")
+                                @Profile.Email
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Profile.PhoneHref"
+                               class="inline-flex items-center gap-2 text-muted transition-colors duration-200 hover:text-accent">
+                                @Icons.Svg("phone", "h-3.5 w-3.5 shrink-0 text-accent")
+                                @Profile.Phone
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+            <p>© @DateTime.Now.Year @Profile.Name. All rights reserved.</p>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <p>@Content.FooterCredit</p>
+                <a href="#home" class="inline-flex items-center gap-1.5 text-muted transition-colors duration-200 hover:text-accent">
+                    Back to top
+                    @Icons.Svg("arrow-up", "h-3.5 w-3.5")
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+    private static Profile Profile => PortfolioData.Content.Profile;
+}

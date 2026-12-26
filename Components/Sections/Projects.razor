@@ -1,0 +1,80 @@
+@* Projects: one featured full-width card followed by two half-width cards. *@
+<section id="projects" aria-labelledby="projects-title" class="relative scroll-mt-24 py-20 sm:py-28">
+    <div class="container-page">
+        <Reveal>
+            <SectionHeading Intro="@Content.Section("projects")" />
+        </Reveal>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-2">
+            @for (var i = 0; i < Content.Projects.Count; i++)
+            {
+                var project = Content.Projects[i];
+                var index = i;
+                <Reveal Delay="@((index % 2) * 90)" Class="@($"h-full {(project.Featured ? "lg:col-span-2" : "")}")">
+                    @if (project.Featured)
+                    {
+                        <article class="group relative overflow-hidden rounded-[2rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/30">
+                            <div class="grid lg:grid-cols-12">
+                                <div class="relative order-1 border-b border-line lg:order-none lg:col-span-6 lg:border-b-0 lg:border-r">
+                                    <ProjectVisual Visual="project.Visual" />
+                                </div>
+
+                                <div class="order-2 flex flex-col p-7 sm:p-9 lg:col-span-6 lg:p-10">
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <span class="rounded-full border border-accent/25 bg-accent-soft px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">Featured</span>
+                                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">@project.Category</span>
+                                    </div>
+
+                                    <h3 class="mt-4 text-balance text-[1.55rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[1.8rem]">@project.Name</h3>
+                                    <p class="mt-3 text-[15px] leading-relaxed text-muted">@project.Description</p>
+
+                                    <ProjectFeatures Features="project.Features" />
+                                    <ProjectContribution Text="@project.Contribution" />
+
+                                    <div class="mt-6">
+                                        <ProjectTech Tech="project.Tech" />
+                                    </div>
+
+                                    <div class="mt-7 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+                                        <ProjectLinks Project="project" />
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                    else
+                    {
+                        <article class="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-line bg-surface transition-colors duration-300 hover:border-accent/30">
+                            <div class="relative h-[19rem] shrink-0 border-b border-line">
+                                <ProjectVisual Visual="project.Visual" />
+                            </div>
+
+                            <div class="flex flex-1 flex-col p-7 sm:p-8">
+                                <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">@project.Category</p>
+                                <h3 class="mt-2.5 text-balance text-xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[1.35rem]">@project.Name</h3>
+                                <p class="mt-3 text-[15px] leading-relaxed text-muted">@project.Description</p>
+
+                                <ProjectFeatures Features="project.Features" />
+                                <ProjectContribution Text="@project.Contribution" />
+
+                                <div class="mt-6">
+                                    <ProjectTech Tech="project.Tech" />
+                                </div>
+
+                                <div class="mt-auto pt-7">
+                                    <div class="flex flex-wrap items-center gap-3 border-t border-line pt-6">
+                                        <ProjectLinks Project="project" />
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </Reveal>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+}

@@ -1,0 +1,45 @@
+@page "/error"
+@layout MainLayout
+
+<PageTitle>Error | @Content.Profile.Name</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex" />
+</HeadContent>
+
+<main id="main-content" class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-16 text-center">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_65%_60%_at_50%_40%,#000_25%,transparent_100%)]"></div>
+        <div class="absolute left-1/2 top-1/2 h-[380px] w-[560px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,var(--glow),transparent_65%)] blur-2xl"></div>
+    </div>
+
+    <span class="grid h-14 w-14 place-items-center rounded-2xl border border-accent/20 bg-accent-soft text-accent">
+        @Icons.Svg("circle-alert", "h-7 w-7")
+    </span>
+    <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.24em] text-accent">Error 500 — Unexpected</p>
+    <h1 class="mt-4 text-balance text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-6xl">
+        Something went <em class="accent-serif">wrong.</em>
+    </h1>
+    <p class="mt-4 max-w-md text-[15px] leading-relaxed text-muted">
+        An unexpected error interrupted this page. Try loading it again — if the problem
+        continues, head back home.
+    </p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <button type="button"
+                onclick="window.location.reload()"
+                class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-accent-ink transition-[filter] duration-200 hover:brightness-110">
+            @Icons.Svg("rotate-ccw", "h-4 w-4")
+            Try again
+        </button>
+        <a href="/"
+           data-enhance-nav="false"
+           class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent">
+            @Icons.Svg("home", "h-4 w-4")
+            Back to home
+        </a>
+    </div>
+</main>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+}

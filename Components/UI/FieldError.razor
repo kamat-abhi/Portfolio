@@ -1,0 +1,12 @@
+@if (!string.IsNullOrEmpty(Message))
+{
+    <p id="@Id" class="mt-1.5 flex items-start gap-1.5 text-xs leading-relaxed text-danger">
+        @Icons.Svg("circle-alert", "mt-px h-3.5 w-3.5 shrink-0")
+        <span>@Message</span>
+    </p>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Id { get; set; } = "";
+    [Parameter] public string? Message { get; set; }
+}

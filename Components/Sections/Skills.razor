@@ -1,0 +1,59 @@
+@* Skills: bento grid of skill groups with icon tiles and chips. *@
+<section id="skills" aria-labelledby="skills-title" class="relative scroll-mt-24 py-20 sm:py-28">
+    <div class="container-page">
+        <Reveal>
+            <SectionHeading Intro="@Content.Section("skills")" />
+        </Reveal>
+
+        <div class="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+            @for (var i = 0; i < Content.SkillGroups.Count; i++)
+            {
+                var group = Content.SkillGroups[i];
+                var index = i;
+                <Reveal Delay="@(index * 70)" Class="@($"h-full {SpanClass(index)}")">
+                    <article class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent/30 sm:p-7">
+                        <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-accent-soft opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"></div>
+
+                        <div class="relative flex items-center justify-between">
+                            <span class="grid h-11 w-11 place-items-center rounded-2xl border border-accent/20 bg-accent-soft text-accent">
+                                @Icons.Svg(IconName(group.Icon), "h-5 w-5")
+                            </span>
+                            <span class="font-mono text-[11px] tracking-[0.18em] text-faint">@((index + 1).ToString("00"))</span>
+                        </div>
+
+                        <h3 class="relative mt-5 text-lg font-semibold tracking-tight text-ink">@group.Title</h3>
+
+                        <ul class="relative mt-5 flex flex-wrap gap-2" aria-label="@($"{group.Title} skills")">
+                            @foreach (var skill in group.Skills)
+                            {
+                                <li class="rounded-lg border border-line bg-canvas/60 px-3 py-1.5 font-mono text-[12px] text-ink/85 transition-colors duration-200 hover:border-accent/40 hover:bg-accent-soft hover:text-accent">@skill</li>
+                            }
+                        </ul>
+                    </article>
+                </Reveal>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private static PortfolioContent Content => PortfolioData.Content;
+
+    private string SpanClass(int index)
+    {
+        var count = Content.SkillGroups.Count;
+        if (index < 3) return "lg:col-span-2";
+        if (index == count - 1) return "md:col-span-2 lg:col-span-3";
+        return "lg:col-span-3";
+    }
+
+    private static string IconName(SkillIcon icon) => icon switch
+    {
+        SkillIcon.Code => "code",
+        SkillIcon.Server => "server",
+        SkillIcon.Database => "database",
+        SkillIcon.Layers => "layers",
+        SkillIcon.Wrench => "wrench",
+        _ => "code",
+    };
+}

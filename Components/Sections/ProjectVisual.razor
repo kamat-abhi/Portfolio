@@ -1,0 +1,155 @@
+@* Decorative, fixed-dark project visuals (chat window, similarity matrix, API route table).
+   These mockups keep their own dark palette in both themes. *@
+@switch (Visual)
+{
+    case ProjectVisualKind.Chat:
+        <div aria-hidden="true" class="relative flex h-full min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08111a] p-5 sm:p-8">
+            <div class="bg-grid-dark absolute inset-0 opacity-60"></div>
+            <div class="absolute -left-16 top-0 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.22),transparent_65%)] blur-xl"></div>
+            <div class="absolute -bottom-10 -right-10 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.18),transparent_65%)] blur-xl"></div>
+
+            <div class="relative w-full max-w-[330px] overflow-hidden rounded-2xl border border-white/10 bg-[#0c141e]/95 shadow-[0_30px_70px_-25px_rgba(0,0,0,0.8)] backdrop-blur">
+                @* Header *@
+                <div class="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-teal-400/15 font-mono text-[11px] font-bold text-teal-300">C</span>
+                    <div class="min-w-0">
+                        <p class="text-[13px] font-semibold leading-tight text-white">Chatify</p>
+                        <p class="mt-0.5 flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-400">
+                            <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+                            Socket.IO connected
+                        </p>
+                    </div>
+                    <span class="ml-auto rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-300">JWT</span>
+                </div>
+
+                @* Messages *@
+                <div class="space-y-2.5 px-4 py-4 text-[11.5px] leading-snug">
+                    <p class="w-fit max-w-[84%] rounded-2xl rounded-bl-md border border-white/[0.06] bg-white/[0.05] px-3 py-2 text-slate-200">Hey! Is this thing real-time?</p>
+                    <p class="ml-auto w-fit max-w-[84%] rounded-2xl rounded-br-md border border-teal-400/25 bg-teal-400/15 px-3 py-2 text-teal-50">Yep — Socket.IO. Instant delivery.</p>
+                    <p class="w-fit max-w-[84%] rounded-2xl rounded-bl-md border border-white/[0.06] bg-white/[0.05] px-3 py-2 text-slate-200">And messages are stored?</p>
+                    <p class="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md border border-teal-400/25 bg-teal-400/15 px-3 py-2 text-teal-50">MongoDB, behind REST APIs.</p>
+                    <div class="flex items-center gap-1.5 pl-1 pt-1">
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-500"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-500/70"></span>
+                        <span class="h-1.5 w-1.5 rounded-full bg-slate-500/40"></span>
+                        <span class="ml-1 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-500">typing…</span>
+                    </div>
+                </div>
+
+                @* Composer *@
+                <div class="flex items-center gap-2 border-t border-white/[0.07] px-4 py-3">
+                    <div class="h-8 flex-1 rounded-full border border-white/[0.07] bg-white/[0.03] px-3.5 text-[11px] leading-8 text-slate-500">Type a message…</div>
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-teal-400 text-[#04201c]">
+                        @Icons.Svg("send", "h-3.5 w-3.5")
+                    </span>
+                </div>
+            </div>
+
+            @* Floating chips *@
+            <span class="float-slow absolute right-4 top-5 hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0c141e]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur sm:inline-flex">
+                <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+                real-time
+            </span>
+            <span class="absolute bottom-5 left-4 hidden items-center gap-1.5 rounded-full border border-white/10 bg-[#0c141e]/90 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-slate-300 backdrop-blur sm:inline-flex">
+                @Icons.Svg("lock", "h-3 w-3 text-teal-300")
+                auth: jwt
+            </span>
+        </div>
+        break;
+
+    case ProjectVisualKind.Recommender:
+        <div aria-hidden="true" class="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#08111a] p-5">
+            <div class="bg-grid-dark absolute inset-0 opacity-60"></div>
+            <div class="absolute -right-12 -top-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.2),transparent_65%)] blur-xl"></div>
+
+            <div class="relative w-full max-w-[300px] space-y-2.5">
+                <div class="rounded-2xl border border-white/10 bg-[#0c141e]/95 p-3 shadow-xl">
+                    <div class="flex items-center justify-between font-mono text-[10px]">
+                        <span class="text-slate-400">similarity_matrix</span>
+                        <span class="text-teal-300">cos(θ)</span>
+                    </div>
+                    <div class="mt-2.5 grid grid-cols-10 gap-1.5">
+                        @for (var i = 0; i < SimilarityMatrix.Length; i++)
+                        {
+                            var value = SimilarityMatrix[i].ToString("0.##", CultureInfo.InvariantCulture);
+                            <span class="aspect-square rounded-[3px]" style="background-color: rgba(45, 212, 191, @value)"></span>
+                        }
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-white/10 bg-[#0c141e]/95 p-3 shadow-xl">
+                    <div class="flex items-center justify-between font-mono text-[10px]">
+                        <span class="text-slate-400">ranked_for_user</span>
+                        <span class="text-sky-300">top 3</span>
+                    </div>
+                    <div class="mt-2.5 space-y-1.5">
+                        @foreach (var item in Ranked)
+                        {
+                            <div>
+                                <p class="font-mono text-[9.5px] leading-none text-slate-400">@item.Label</p>
+                                <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+                                    <div class="h-full rounded-full bg-gradient-to-r from-teal-400/80 to-sky-400/80" style="width: @item.Width"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        break;
+
+    default:
+        <div aria-hidden="true" class="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#08111a] p-5">
+            <div class="bg-grid-dark absolute inset-0 opacity-60"></div>
+            <div class="absolute -bottom-12 -left-10 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.2),transparent_65%)] blur-xl"></div>
+
+            <div class="relative w-full max-w-[310px] overflow-hidden rounded-2xl border border-white/10 bg-[#0c141e]/95 shadow-xl">
+                <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5">
+                    <span class="font-mono text-[10px] text-slate-400">blog-rest-api</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em] text-slate-300">
+                        @Icons.Svg("lock", "h-2.5 w-2.5 text-teal-300")
+                        JWT
+                    </span>
+                </div>
+                <ul class="divide-y divide-white/[0.05] px-2 py-1">
+                    @foreach (var route in Routes)
+                    {
+                        <li class="flex items-center gap-2.5 px-2 py-1.5 font-mono text-[10.5px]">
+                            <span class="@($"w-[48px] shrink-0 rounded-md border px-1 py-0.5 text-center text-[9px] font-semibold tracking-wide {route.Tone}")">@route.Method</span>
+                            <span class="text-slate-200">@route.Path</span>
+                            <span class="ml-auto text-slate-500">@route.Status</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public ProjectVisualKind Visual { get; set; }
+
+    private static readonly double[] SimilarityMatrix =
+    [
+        0.1, 0.35, 0.15, 0.6, 0.2, 0.08, 0.3, 0.14, 0.45, 0.12,
+        0.22, 0.5, 0.85, 0.3, 0.12, 0.42, 0.18, 0.26, 0.55, 0.2,
+        0.12, 0.2, 0.3, 0.95, 0.44, 0.18, 0.6, 0.15, 0.3, 0.72,
+    ];
+
+    private static readonly (string Label, string Width)[] Ranked =
+    [
+        ("Recommendation 01", "94%"),
+        ("Recommendation 02", "81%"),
+        ("Recommendation 03", "67%"),
+    ];
+
+    private static readonly (string Method, string Path, string Status, string Tone)[] Routes =
+    [
+        ("GET", "/posts", "200", "border-sky-400/25 bg-sky-400/10 text-sky-300"),
+        ("POST", "/posts", "201", "border-teal-400/25 bg-teal-400/10 text-teal-300"),
+        ("GET", "/posts/:id", "200", "border-sky-400/25 bg-sky-400/10 text-sky-300"),
+        ("PUT", "/posts/:id", "200", "border-amber-300/25 bg-amber-300/10 text-amber-200"),
+        ("DELETE", "/posts/:id", "204", "border-rose-400/25 bg-rose-400/10 text-rose-300"),
+        ("POST", "/comments", "201", "border-teal-400/25 bg-teal-400/10 text-teal-300"),
+    ];
+}

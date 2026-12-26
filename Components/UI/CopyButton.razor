@@ -1,0 +1,21 @@
+@* Copy-to-clipboard button. Behaviour lives in wwwroot/js/site.js: copies the value,
+   swaps the icon to a check, shows a brief "Copied!" tooltip and announces the result
+   through the polite status region. Falls back to a prompt when the Clipboard API is
+   unavailable. *@
+<button type="button"
+        class="copy-btn relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors duration-200 hover:border-accent/40 hover:text-accent"
+        data-copy-value="@Value"
+        data-copy-label="@Label"
+        aria-label="@($"Copy {Label}")"
+        title="@($"Copy {Label}")">
+    @Icons.Svg("copy", "copy-icon h-4 w-4")
+    @Icons.Svg("check", "copy-check h-4 w-4 text-accent")
+    <span class="copy-feedback" aria-hidden="true">Copied!</span>
+    <span role="status" aria-live="polite" class="sr-only" data-copy-status></span>
+</button>
+
+@code {
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    /// <summary>Accessible label, e.g. "email address".</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+}
